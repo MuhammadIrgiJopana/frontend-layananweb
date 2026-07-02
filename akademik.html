@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akademik Mahasiswa</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:#7f9393;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:225px;
+height:100vh;
+background:#d9dff0;
+border-right:1px solid #444;
+}
+
+.logo{
+height:105px;
+background:#555;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:55px;
+}
+
+.menu a{
+display:block;
+padding:8px 20px;
+font-size:22px;
+text-decoration:none;
+color:black;
+border-bottom:1px solid #666;
+}
+
+.menu a.active{
+color:blue;
+}
+
+.logout{
+position:absolute;
+bottom:0;
+width:100%;
+height:55px;
+background:#a7a79f;
+border:none;
+font-size:22px;
+color:red;
+cursor:pointer;
+text-align:left;
+padding-left:20px;
+}
+
+/* MAIN */
+
+.main{
+margin-left:225px;
+min-height:100vh;
+background:#ececec;
+}
+
+/* TOPBAR */
+
+.topbar{
+height:58px;
+background:#2f0fff;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+color:white;
+}
+
+.topbar h1{
+font-size:22px;
+font-weight:normal;
+}
+
+.user{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:20px;
+}
+
+.notif{
+font-size:30px;
+cursor:pointer;
+color:red;
+}
+
+.profile{
+font-size:55px;
+}
+
+/* CONTENT */
+
+.content{
+padding:50px 40px;
+}
+
+.box{
+background:#e3e3e3;
+padding:20px;
+width:850px;
+margin:auto;
+}
+
+.box h2{
+font-size:22px;
+margin-bottom:20px;
+}
+
+/* TIMELINE */
+
+.timeline{
+position:relative;
+margin-left:30px;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+width:2px;
+height:290px;
+background:black;
+}
+
+.item{
+position:relative;
+margin-bottom:35px;
+padding-left:45px;
+font-size:14px;
+}
+
+.dot{
+position:absolute;
+left:-7px;
+top:4px;
+width:12px;
+height:12px;
+border-radius:50%;
+}
+
+.green{background:#25d366;}
+.blue{background:#3b82f6;}
+.yellow{background:#d4c21f;}
+.red{background:red;}
+.tosca{background:#54d6c2;}
+.purple{background:#4f46e5;}
+
+.status{
+margin-top:20px;
+font-size:22px;
+}
+
+.status span{
+color:#20d64f;
+}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+📖
+</div>
+
+<div class="menu">
+<a href="dashboard-mahasiswa.html">🏠 Dashboard</a>
+<a href="/mata-kuliah-mahasiswa.html">▣ Mata Kuliah</a>
+<a href="nilai-mahasiswa.html">📑 Nilai</a>
+<a href="#" class="active">🗓 Akademik</a>
+</div>
+
+<button class="logout" onclick="logout()">
+🚪 Keluar
+</button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Dashboard</h1>
+
+<div class="user">
+
+<div class="notif" onclick="showNotif()">
+🔔
+</div>
+
+<div class="profile">
+👤
+</div>
+
+<span>Ramzi</span>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<div class="box">
+
+<h2>TA 2025|2026 Semester Genap FT Teknik Informatika</h2>
+
+<div class="timeline">
+
+<div class="item">
+<div class="dot green"></div>
+<b>Priode Bayar</b>
+&nbsp; | 7 Februari 2026-29 Februari 2026
+</div>
+
+<div class="item">
+<div class="dot blue"></div>
+<b>Priode KRS</b>
+&nbsp; | 7 Februari 2026-16 April 2026
+</div>
+
+<div class="item">
+<div class="dot yellow"></div>
+<b>Priode Kuliah</b>
+&nbsp; | 2 Maret 2026-18 juli 2026
+</div>
+
+<div class="item">
+<div class="dot red"></div>
+<b>Priode UTS</b>
+&nbsp; | 4 Mei 2026-16 Mei 2026
+</div>
+
+<div class="item">
+<div class="dot tosca"></div>
+<b>Priode UAS</b>
+&nbsp; | 6 Juli 2026-18 Juli 2026
+</div>
+
+<div class="item">
+<div class="dot purple"></div>
+<b>Penilaian</b>
+&nbsp; | 19 juli 2026-31 juli 2026
+</div>
+
+</div>
+
+<div class="status">
+Status : <span>Aktif</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showNotif(){
+alert("Tidak ada notifikasi baru");
+}
+
+function logout(){
+window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

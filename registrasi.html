@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrasi Mahasiswa</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:#63d0b1;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:100%;
+}
+
+/* FOTO */
+
+.profile{
+margin-left:20px;
+margin-top:20px;
+}
+
+.profile-icon{
+font-size:80px;
+}
+
+.title{
+margin-top:10px;
+font-size:22px;
+color:#0033cc;
+}
+
+/* FORM */
+
+.form-container{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+padding:0 10px;
+}
+
+.left,
+.right{
+width:45%;
+}
+
+.form-group{
+margin-bottom:25px;
+}
+
+label{
+display:block;
+font-size:18px;
+margin-bottom:8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"]{
+width:350px;
+height:35px;
+border:none;
+background:#e8e8e8;
+padding:10px;
+font-size:16px;
+}
+
+.password-box{
+position:relative;
+width:350px;
+}
+
+.password-box input{
+width:100%;
+}
+
+.eye{
+position:absolute;
+right:10px;
+top:8px;
+cursor:pointer;
+font-size:22px;
+}
+
+/* SEMESTER */
+
+.semester-title{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.semester-group{
+display:grid;
+grid-template-columns:repeat(7,40px);
+gap:12px;
+}
+
+.semester-group label{
+font-size:12px;
+text-align:center;
+cursor:pointer;
+}
+
+/* BUTTON */
+
+.button-area{
+display:flex;
+justify-content:space-between;
+margin-top:50px;
+padding:0 20px;
+}
+
+.btn-daftar{
+width:220px;
+height:50px;
+background:red;
+border:none;
+border-radius:30px;
+color:black;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn-kembali{
+width:220px;
+height:50px;
+background:blue;
+border:none;
+border-radius:30px;
+color:black;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn-daftar:hover,
+.btn-kembali:hover{
+opacity:.9;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="profile">
+<div class="profile-icon">👤</div>
+<div class="title">Daftar</div>
+</div>
+
+<form id="registerForm">
+
+<div class="form-container">
+
+<!-- KIRI -->
+
+<div class="left">
+
+<div class="form-group">
+<label>Nama Lengkap*</label>
+<input type="text" id="nama" required>
+</div>
+
+<div class="form-group">
+<label>NIM*</label>
+<input type="text" id="nim" required>
+</div>
+
+<div class="form-group">
+<label>Angkatan*</label>
+<input type="number" id="angkatan" required>
+</div>
+
+<div class="form-group">
+<label>Email*</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="form-group">
+<label>No Hp*</label>
+<input type="text" id="hp" required>
+</div>
+
+<div class="form-group">
+
+<div class="semester-title">
+Semester*
+</div>
+
+<div class="semester-group">
+
+<label><input type="radio" name="semester" value="1">1</label>
+<label><input type="radio" name="semester" value="2">2</label>
+<label><input type="radio" name="semester" value="3">3</label>
+<label><input type="radio" name="semester" value="4">4</label>
+<label><input type="radio" name="semester" value="5">5</label>
+<label><input type="radio" name="semester" value="6">6</label>
+<label><input type="radio" name="semester" value="7">7</label>
+<label><input type="radio" name="semester" value="8">8</label>
+<label><input type="radio" name="semester" value="9">9</label>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- KANAN -->
+
+<div class="right">
+
+<div class="form-group">
+<label>Password*</label>
+
+<div class="password-box">
+<input type="password" id="password" required>
+<span class="eye" onclick="togglePassword('password')">👁</span>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Konfirmasi Password*</label>
+
+<div class="password-box">
+<input type="password" id="confirmPassword" required>
+<span class="eye" onclick="togglePassword('confirmPassword')">👁</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="button-area">
+
+<button type="submit" class="btn-daftar">
+Registrasi
+</button>
+
+<button
+type="button"
+class="btn-kembali"
+onclick="kembali()">
+Kembali
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function togglePassword(id){
+
+const input=document.getElementById(id);
+
+if(input.type==="password"){
+input.type="text";
+}else{
+input.type="password";
+}
+
+}
+
+document
+.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const pass=
+document.getElementById("password").value;
+
+const confirm=
+document.getElementById("confirmPassword").value;
+
+if(pass!==confirm){
+
+alert("Konfirmasi password tidak sama!");
+return;
+
+}
+
+alert("Registrasi berhasil!");
+
+window.location.href="login.html";
+
+});
+
+function kembali(){
+
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

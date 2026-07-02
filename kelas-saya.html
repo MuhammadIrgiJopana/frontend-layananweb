@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kelas Saya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🎓 Dosen</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="kelas-saya.html" class="active">Kelas Saya</a>
+    <a href="penilaian.html">Penilaian</a>
+    <a href="tugas.html">Tugas</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+
+    <button class="logout" onclick="logout()">Keluar</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="title">Kelas</div>
+
+      <div class="topbar-right">
+        <div class="icon">🔔</div>
+        <div class="icon profile">👤</div>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input type="text" placeholder="Mata Kuliah">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- CONTENT TABLE -->
+    <div class="table-wrapper">
+
+      <table>
+        <tr>
+          <th>Matkul</th>
+          <th>Kelas</th>
+          <th>Semester</th>
+          <th>Aksi</th>
+        </tr>
+
+        <tr>
+          <td>
+            <b>Layanan Web</b><br>
+            <small>Teknik D, Teknik C, Teknik B</small>
+          </td>
+          <td>D-2, C-2, B-2</td>
+          <td>6</td>
+          <td><button class="btn-green">Lihat</button></td>
+        </tr>
+
+        <tr>
+          <td>
+            <b>Algoritma</b><br>
+            <small>Teknik C, Teknik B</small>
+          </td>
+          <td>C-2, B-2</td>
+          <td>7</td>
+          <td><button class="btn-green">Lihat</button></td>
+        </tr>
+
+        <tr>
+          <td>
+            <b>Data Mining</b><br>
+            <small>Teknik B, Teknik D</small>
+          </td>
+          <td>D-2, B-2</td>
+          <td>5</td>
+          <td><button class="btn-green">Lihat</button></td>
+        </tr>
+
+        <tr>
+          <td>
+            <b>SPK</b><br>
+            <small>Teknik C</small>
+          </td>
+          <td>C-2</td>
+          <td>3</td>
+          <td><button class="btn-green">Lihat</button></td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function logout() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

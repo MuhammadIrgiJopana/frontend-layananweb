@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-wrapper">
+
+    <!-- KIRI -->
+    <div class="login-left">
+
+        <div class="logo-box">
+            🎓
+        </div>
+
+    </div>
+
+    <!-- KANAN -->
+    <div class="login-right">
+
+        <div class="user-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h2>Login Here</h2>
+
+        <p class="welcome">
+            Welcome Back You've<br>
+            Been Missed
+        </p>
+
+        <label>NIDN / NIM</label>
+        <input type="text" id="nidn">
+
+        <label>Password</label>
+
+        <div class="password-box">
+
+            <input type="password" id="password">
+
+            <i
+            class="fa-solid fa-eye-slash"
+            id="eye"
+            onclick="togglePassword()">
+            </i>
+
+        </div>
+
+        <button class="login-btn" onclick="login()">
+            LOGIN
+        </button>
+
+        <button class="register-btn" onclick="register()">
+            REGISTRASI
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+async function login(){
+
+    let user =
+    document.getElementById("nidn").value.trim();
+
+    let pass =
+    document.getElementById("password").value.trim();
+
+    if(user === ""){
+        alert("Masukkan Username");
+        return;
+    }
+
+    if(pass === ""){
+        alert("Masukkan Password");
+        return;
+    }
+
+    try{
+
+        const response = await fetch("php/login.php",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/x-www-form-urlencoded"
+            },
+            body:`nidn=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`
+        });
+
+        const data = await response.json();
+
+        if(data.status === "success"){
+
+            alert("Login Berhasil");
+
+            if(data.role === "dosen"){
+
+                window.location.href = "dashboard.html";
+
+            }else{
+
+                window.location.href = "dashboard-mahasiswa.html";
+
+            }
+
+        }else{
+
+            alert(data.message);
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        alert("Gagal terhubung ke server");
+
+    }
+
+}
+
+function register(){
+
+    window.location.href = "pilih-registrasi.html";
+
+}
+
+function togglePassword(){
+
+    const pass =
+    document.getElementById("password");
+
+    const eye =
+    document.getElementById("eye");
+
+    if(pass.type === "password"){
+
+        pass.type = "text";
+
+        eye.classList.remove("fa-eye-slash");
+        eye.classList.add("fa-eye");
+
+    }else{
+
+        pass.type = "password";
+
+        eye.classList.remove("fa-eye");
+        eye.classList.add("fa-eye-slash");
+
+    }
+
+}
+
+</script>

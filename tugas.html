@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tugas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🎓 Dosen</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="kelas-saya.html">Kelas Saya</a>
+    <a href="penilaian.html">Penilaian</a>
+    <a href="tugas.html" class="active">Tugas</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+
+    <button class="logout">Keluar</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="title">Tugas</div>
+
+      <div class="topbar-right">
+        <div class="icon">🔔</div>
+        <div class="icon profile">👤</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="task-header">Layanan WEB</div>
+
+      <div class="table-box">
+
+        <table id="tugasTable">
+
+          <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Nilai Akhir</th>
+            <th>Aksi</th>
+          </tr>
+
+          <!-- ROW 1 -->
+          <tr>
+            <td>001</td>
+            <td>Ramzi</td>
+            <td><input type="number" value="80"></td>
+            <td><input type="number" value="85"></td>
+            <td><input type="number" value="88"></td>
+            <td><input type="number" value="84"></td>
+            <td><button class="btn-plus" onclick="openModal()">+</button></td>
+          </tr>
+
+          <!-- ROW 2 -->
+          <tr>
+            <td>002</td>
+            <td>Refa</td>
+            <td><input type="number" value="75"></td>
+            <td><input type="number" value="80"></td>
+            <td><input type="number" value="82"></td>
+            <td><input type="number" value="79"></td>
+            <td><button class="btn-plus" onclick="openModal()">+</button></td>
+          </tr>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🔥 MODAL -->
+<div id="modal" class="modal">
+
+  <div class="modal-box">
+
+    <h3>Buat Tugas</h3>
+
+    <label>Judul Tugas</label>
+    <input type="text" id="judul">
+
+    <label>Instruksi Pengerjaan</label>
+    <textarea id="instruksi"></textarea>
+
+    <label>Deskripsi</label>
+    <input type="text" id="deskripsi">
+
+    <div class="modal-action">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-save" onclick="saveTugas()">Simpan</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+/* 🔥 SIMPAN + TAMBAH ROW BARU */
+function saveTugas() {
+
+  let judul = document.getElementById("judul").value;
+
+  if(judul === "") {
+    alert("Judul wajib diisi!");
+    return;
+  }
+
+  let table = document.getElementById("tugasTable");
+
+  let row = table.insertRow();
+
+  row.innerHTML = `
+    <td>NEW</td>
+    <td>${judul}</td>
+    <td><input type="number" value="0"></td>
+    <td><input type="number" value="0"></td>
+    <td><input type="number" value="0"></td>
+    <td><input type="number" value="0"></td>
+    <td><button class="btn-plus" onclick="openModal()">+</button></td>
+  `;
+
+  // reset form
+  document.getElementById("judul").value = "";
+  document.getElementById("instruksi").value = "";
+  document.getElementById("deskripsi").value = "";
+
+  closeModal();
+}
+
+</script>
+
+</body>
+</html>

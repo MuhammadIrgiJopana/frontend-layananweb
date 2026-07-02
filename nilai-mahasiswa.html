@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilai Mahasiswa</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:#d7d7d7;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:225px;
+height:100vh;
+background:#d8ddee;
+border-right:1px solid #444;
+}
+
+.logo{
+height:105px;
+background:#4d4d4d;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:55px;
+}
+
+.menu a{
+display:block;
+padding:10px 20px;
+text-decoration:none;
+font-size:20px;
+color:black;
+border-bottom:1px solid #666;
+}
+
+.menu a.active{
+color:blue;
+}
+
+.logout{
+position:absolute;
+bottom:0;
+width:100%;
+background:#a5a59c;
+padding:18px;
+font-size:22px;
+color:red;
+border:none;
+cursor:pointer;
+text-align:left;
+}
+
+/* MAIN */
+
+.main{
+margin-left:225px;
+}
+
+/* TOPBAR */
+
+.topbar{
+height:58px;
+background:#2d0df6;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+color:white;
+}
+
+.user-area{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:22px;
+}
+
+.notif{
+cursor:pointer;
+font-size:30px;
+color:red;
+}
+
+.profile{
+font-size:55px;
+}
+
+/* CONTENT */
+
+.content{
+padding:90px 60px;
+}
+
+/* BOX */
+
+.nilai-box{
+background:#e2e2e2;
+border:1px solid #777;
+padding:20px;
+max-width:820px;
+margin:auto;
+}
+
+.nilai-box h2{
+margin-bottom:15px;
+}
+
+.line{
+height:1px;
+background:#888;
+margin-bottom:20px;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#cfcfcf;
+padding:10px;
+border:1px solid #666;
+}
+
+td{
+border:1px solid #666;
+padding:10px;
+text-align:center;
+background:#d8d8d8;
+}
+
+input{
+width:58px;
+height:24px;
+border:none;
+background:white;
+text-align:center;
+}
+
+.status{
+font-size:28px;
+font-weight:bold;
+color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+📖
+</div>
+
+<div class="menu">
+<a href="dashboard-mahasiswa.html">🏠 Dashboard</a>
+<a href="mata-kuliah-mahasiswa.html">▣ Mata Kuliah</a>
+<a href="#" class="active">📑 Nilai</a>
+<a href="akademik.html">🗓 Akademik</a>
+</div>
+
+<button class="logout" onclick="logout()">
+🚪 Keluar
+</button>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Dashboard</h1>
+
+<div class="user-area">
+
+<div class="notif" onclick="notif()">
+🔔
+</div>
+
+<div class="profile">👤</div>
+
+<span>Ramzi</span>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<div class="nilai-box">
+
+<h2>Data nilai</h2>
+
+<div class="line"></div>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Mata Kuliah</th>
+<th>Tugas</th>
+<th>UTS</th>
+<th>UAS</th>
+<th>Nilai Akhir</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Layanan WEB</td>
+<td><input class="nilai"></td>
+<td><input class="nilai"></td>
+<td><input class="nilai" value="91"></td>
+<td><input class="akhir" readonly></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>SPK</td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="akhir" readonly></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>PI</td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="akhir" readonly></td>
+<td class="status"></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Data Mining</td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="nilai" value="87"></td>
+<td><input class="akhir" readonly></td>
+<td class="status"></td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function notif(){
+alert("Ada notifikasi baru");
+}
+
+function logout(){
+window.location.href="login.html";
+}
+
+function hitungNilai(){
+
+let rows=document.querySelectorAll("table tr");
+
+rows.forEach((row,index)=>{
+
+if(index===0) return;
+
+let input=row.querySelectorAll(".nilai");
+
+let tugas=parseFloat(input[0].value)||0;
+let uts=parseFloat(input[1].value)||0;
+let uas=parseFloat(input[2].value)||0;
+
+let akhir=((tugas+uts+uas)/3).toFixed(0);
+
+row.querySelector(".akhir").value=akhir;
+
+if(tugas && uts && uas){
+row.querySelector(".status").innerHTML="✔";
+}else{
+row.querySelector(".status").innerHTML="";
+}
+
+});
+
+}
+
+document.querySelectorAll(".nilai").forEach(input=>{
+input.addEventListener("input",hitungNilai);
+});
+
+hitungNilai();
+
+</script>
+
+</body>
+</html>

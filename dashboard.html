@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Dosen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🎓 Dosen</h2>
+
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="kelas-saya.html">Kelas Saya</a>
+    <a href="penilaian.html">Penilaian</a>
+    <a href="tugas.html">Tugas</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+
+    <button onclick="logout()" class="logout">Keluar</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <div class="welcome">
+        SELAMAT DATANG, <span id="username">User</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="icon">🔔</div>
+        <div class="icon profile">👤</div>
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <div class="cards">
+        <div class="card">Total Mahasiswa<br><b>100</b></div>
+        <div class="card">Rata-rata Nilai<br><b>80.8</b></div>
+        <div class="card">Kelulusan<br><b>75%</b></div>
+      </div>
+
+      <div class="table-box">
+        <h3>Nilai Mahasiswa</h3>
+
+        <table>
+          <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Praktek</th>
+            <th>Sikap</th>
+            <th>Nilai Akhir</th>
+            <th>Status</th>
+          </tr>
+
+          <tr>
+            <td>001</td>
+            <td>Ramzi</td>
+            <td>78</td>
+            <td>87</td>
+            <td>85</td>
+            <td>87</td>
+            <td>91</td>
+            <td>88</td>
+            <td class="aktif">Aktif</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ambil username dari login */
+let username = localStorage.getItem("username");
+if (username) {
+  document.getElementById("username").innerText = username;
+}
+
+/* logout */
+function logout() {
+  localStorage.removeItem("username");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

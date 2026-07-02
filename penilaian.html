@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Penilaian</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🎓 Dosen</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="kelas-saya.html">Kelas Saya</a>
+    <a href="penilaian.html" class="active">Penilaian</a>
+    <a href="tugas.html">Tugas</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+
+    <button class="logout" onclick="logout()">Keluar</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="topbar">
+      <div class="title">Penilaian</div>
+
+      <div class="topbar-right">
+        <div class="icon">🔔</div>
+        <div class="icon profile">👤</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="table-box">
+
+        <h3>Nilai Mahasiswa - Layanan Web</h3>
+
+        <table>
+
+          <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Praktek</th>
+            <th>Sikap</th>
+            <th>Nilai Akhir</th>
+            <th>Status</th>
+          </tr>
+
+          <!-- ROW 1 -->
+          <tr>
+            <td>001</td>
+            <td>Ramzi</td>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+            <td><input type="number" value="91"></td>
+            <td><input type="number"></td>
+            <td>
+              <button class="btn-red">Tidak</button>
+              <button class="btn-green">Ya</button>
+            </td>
+          </tr>
+
+          <!-- ROW 2 -->
+          <tr>
+            <td>002</td>
+            <td>Refa</td>
+            <td><input type="number"></td>
+            <td><input type="number" value="88"></td>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+            <td><input type="number" value="87"></td>
+            <td><input type="number"></td>
+            <td>
+              <button class="btn-green">✔</button>
+            </td>
+          </tr>
+
+          <!-- ROW 3 -->
+          <tr>
+            <td>003</td>
+            <td>Irgi</td>
+            <td><input type="number" value="88"></td>
+            <td><input type="number" value="91"></td>
+            <td><input type="number" value="85"></td>
+            <td><input type="number" value="87"></td>
+            <td><input type="number" value="76"></td>
+            <td><input type="number"></td>
+            <td>
+              <button class="btn-green">✔</button>
+            </td>
+          </tr>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function logout() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

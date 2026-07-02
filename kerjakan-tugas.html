@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kerjakan Tugas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Georgia, serif;
+}
+
+body{
+background:#95a5a6;
+padding:20px;
+}
+
+.container{
+background:#f3f3f3;
+border-radius:4px;
+padding:30px;
+min-height:95vh;
+}
+
+/* JUDUL */
+
+.header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.dot{
+width:15px;
+height:15px;
+background:#28e65c;
+border-radius:50%;
+}
+
+.header h1{
+font-size:26px;
+}
+
+/* CARD TUGAS */
+
+.task-title{
+background:#69d0b6;
+padding:12px 20px;
+border-radius:4px 4px 0 0;
+font-size:18px;
+display:flex;
+align-items:center;
+gap:10px;
+width:90%;
+margin:auto;
+font-weight:bold;
+}
+
+.task-box{
+background:#dcdcdc;
+width:90%;
+margin:auto;
+padding:25px;
+min-height:430px;
+}
+
+.task-item{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+font-size:17px;
+}
+
+.task-item strong{
+font-weight:bold;
+}
+
+/* LAMPIRAN */
+
+.upload-section{
+margin-top:20px;
+}
+
+.upload-btn{
+display:inline-block;
+background:#69d0b6;
+padding:10px 20px;
+cursor:pointer;
+border-radius:5px;
+font-weight:bold;
+}
+
+.upload-btn:hover{
+opacity:.9;
+}
+
+#fileName{
+display:block;
+margin-top:15px;
+font-size:15px;
+color:#333;
+}
+
+/* BUTTON */
+
+.button-area{
+width:90%;
+margin:auto;
+margin-top:25px;
+display:flex;
+justify-content:space-between;
+}
+
+.btn-back{
+background:#d71919;
+color:white;
+border:none;
+padding:12px 30px;
+cursor:pointer;
+font-size:15px;
+}
+
+.btn-back:hover{
+background:#b80000;
+}
+
+.btn-submit{
+background:#1e88e5;
+color:white;
+border:none;
+padding:12px 30px;
+cursor:pointer;
+font-size:15px;
+}
+
+.btn-submit:hover{
+background:#1565c0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="dot"></div>
+<h1>Tugas Baru</h1>
+</div>
+
+<div class="task-title">
+📄 Tugas 1
+</div>
+
+<div class="task-box">
+
+<div class="task-item">
+🕒
+<strong>Batas Waktu :</strong>
+Besok, 17.00 WIB
+</div>
+
+<div class="task-item">
+📝
+Buatlah rangkuman dalam rancangan UI/UX yang sedang Anda jalankan tersebut.
+</div>
+
+<div class="task-item">
+📎
+<strong>Lampiran</strong>
+</div>
+
+<div class="upload-section">
+
+<label class="upload-btn">
+
+Pilih File
+
+<input
+type="file"
+id="fileUpload"
+hidden
+accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+onchange="showFileName()">
+
+</label>
+
+<span id="fileName">
+Belum ada file dipilih
+</span>
+
+</div>
+
+</div>
+
+<div class="button-area">
+
+<button class="btn-back" onclick="kembali()">
+Kembali
+</button>
+
+<button class="btn-submit" onclick="submitTugas()">
+Kirim Tugas
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function kembali(){
+window.location.href="dashboard-mahasiswa.html";
+}
+
+function showFileName(){
+
+const file =
+document.getElementById("fileUpload");
+
+const fileName =
+document.getElementById("fileName");
+
+if(file.files.length > 0){
+
+fileName.innerHTML =
+"📄 " + file.files[0].name;
+
+}
+
+}
+
+function submitTugas(){
+
+const file =
+document.getElementById("fileUpload");
+
+if(file.files.length === 0){
+
+alert("Silahkan upload file terlebih dahulu!");
+return;
+
+}
+
+alert(
+"Tugas berhasil dikirim!\n\n" +
+"File : " + file.files[0].name
+);
+
+}
+
+</script>
+
+</body>
+</html>
